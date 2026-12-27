@@ -43,7 +43,7 @@ flutter test
 Speech uses the voices installed on the device, through `flutter_tts`.
 
 - **Android:** install the Urdu voice in the settings of your text-to-speech engine.
-- **Web:** it depends on the browser. If Chrome has no Urdu voice, try Microsoft Edge.
+- **Web:** it depends on the browser. Microsoft Edge has Pakistani Urdu voices and is the browser this was tested in; they need an internet connection.
 - If there is no voice for the chosen language, the app shows a yellow bar with a muted-speaker icon.
 
 ## Figma

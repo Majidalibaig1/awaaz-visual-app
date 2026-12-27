@@ -55,7 +55,10 @@ class TtsSpeaker implements Speaker {
     try {
       await _halt();
       if (request != _request) return;
-      await _tts.setLanguage(kIsWeb ? lang.locale.languageCode : lang.speechTag);
+      // Browsers ignore a tag they have no voice for, so ask for any voice in the
+      // language first, then prefer the regional one (Pakistani Urdu).
+      if (kIsWeb) await _tts.setLanguage(lang.locale.languageCode);
+      await _tts.setLanguage(lang.speechTag);
       // 1.0 is normal speed in browsers; 0.5 is normal on Android and iOS.
       const normal = kIsWeb ? 1.0 : 0.5;
       await _tts.setSpeechRate(slow ? normal * 0.65 : normal * 0.9);
