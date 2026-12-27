@@ -107,12 +107,15 @@ void main() {
     await tester.tap(find.byKey(ValueKey('quiz-${wrong.word.en}')));
     await tester.pumpAndSettle();
     expect(speaker.spoken.last.text, 'Try again. $answer');
-    expect(find.byIcon(Icons.star), findsNothing);
+    // Counts the empty stars: "Star" is also a quiz picture, so a filled star
+    // can be on screen without being a reward.
+    expect(find.byIcon(Icons.star_border), findsNWidgets(5));
 
     await tester.tap(find.byKey(ValueKey('quiz-$answer')));
     await tester.pump();
     expect(speaker.spoken.last.text, Say.wellDone.en);
     expect(find.text(answer), findsOneWidget);
+    expect(find.byIcon(Icons.star_border), findsNWidgets(4));
 
     await tester.pump(const Duration(seconds: 3));
     await tester.pumpAndSettle();
